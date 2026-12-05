@@ -7,7 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'prd-craft'
 errors = []
 required = ['SKILL.md', 'references/writing.md', 'references/extensions.md',
-            'references/review.md', 'assets/prd-template.md', 'assets/example-small-change.md']
+            'references/review.md', 'references/medium-prd.md', 'assets/prd-template.md',
+            'assets/prd-medium-template.md', 'assets/example-small-change.md',
+            'assets/example-medium-excerpt.md']
 for name in required:
     if not (SKILL / name).is_file():
         errors.append(f'Missing skill file: {name}')
@@ -41,12 +43,12 @@ for file in ROOT.rglob('*'):
     if file.stat().st_size > 100_000:
         errors.append(f'{file.relative_to(ROOT)}: unexpectedly large text file')
 evals = json.loads((ROOT / 'evals' / 'evals.json').read_text(encoding='utf-8'))
-if evals.get('skill_name') != 'prd-craft' or len(evals.get('evals', [])) != 3:
-    errors.append('Expected three behavioral scenarios')
+if evals.get('skill_name') != 'prd-craft' or len(evals.get('evals', [])) != 5:
+    errors.append('Expected five behavioral scenarios')
 for case in evals['evals']:
     if not case.get('prompt') or not case.get('assertions'):
         errors.append(f'Incomplete evaluation {case.get("id")}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print('PASS: skill metadata, 6 bundled files, Markdown links, 3 scenarios, privacy patterns and size checks')
+print('PASS: skill metadata, 9 bundled files, Markdown links, 5 scenarios, privacy patterns and size checks')
 print('NOTE: static checks do not replace manual privacy or behavioral review')
